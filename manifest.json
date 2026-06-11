@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "Open Window Navigator",
+  "version": "5.0",
+  "description": "A better alt-tab for Firefox: select from open windows (using the name of the first tab in each window) with a convenient side-panel",
+  "permissions": [
+    "tabs"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "commands": {
+	"open-my-popup": {
+	  "suggested_key": {
+		"default": "Alt+Shift+3",
+		"mac": "Command+Shift+3"
+	  },
+	  "description": "Open my extension"
+	}
+  },
+  "browser_action": {
+    "default_icon": {
+      "48": "icon.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{3f8b68e0-411a-4eb4-87bb-68a019c19688}"
+    }
+  }
+}
