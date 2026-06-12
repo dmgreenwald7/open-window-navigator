@@ -1,9 +1,3 @@
-browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (message.action === "updatePopup") {
-        window.location.reload()
-    }
-});
-
 document.addEventListener('DOMContentLoaded', async () => {
     try {
         console.log('Script loaded');
@@ -148,7 +142,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         updateGrid();
-        
+
+        // Re-render the grid (without reloading the page) when windows open/close.
+        // A full page reload would re-run the one-time window resize above and
+        // snap the window back to its computed width/position.
+        browser.runtime.onMessage.addListener((message) => {
+            if (message.action === "updatePopup") {
+                updateGrid();
+            }
+        });
+
         // Refresh the grid every 60 seconds
         setInterval(updateGrid, 60000);
         
